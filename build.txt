@@ -1,5 +1,5 @@
-displayName = Fargo's Soul Mod DLC
+displayName = Fargo's Soul Mod Extras
 author = Fargowilta and Terry N Muse
-version = 0.5
-modReferences = FargowiltasSouls@1.4.0.9
+version = 0.6.2
+modReferences = FargowiltasSouls@1.6
 buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*, lib\*, .git\*, Folders to Port\*

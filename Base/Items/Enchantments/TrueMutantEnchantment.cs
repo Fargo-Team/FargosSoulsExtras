@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Items.Accessories.Enchantments;
-using FargowiltasSouls.Items.Armor;
+﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Armor;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
@@ -14,14 +14,14 @@ namespace FargowiltasSoulsDLC.Base.Items.Enchantments
         {
             base.SetStaticDefaults();
 
-            DisplayName.SetDefault("True Mutant Enchantment");
+            // DisplayName.SetDefault("True Mutant Enchantment");
         }
 
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
         {
             base.SafeModifyTooltips(tooltips);
 
-            string tooltip = MutantMask.getSetBonusString();
+            string tooltip = MutantMask.GetSetBonusString();
             string[] lines = tooltip.Split("\n");
 
             foreach (string line in lines)
@@ -31,8 +31,8 @@ namespace FargowiltasSoulsDLC.Base.Items.Enchantments
             }
         }
 
-        protected override Color nameColor => new Color(Main.DiscoR, 51, 255 - (int)(Main.DiscoR * 0.4));
-        public override string wizardEffect => "";
+        public override Color nameColor => new Color(Main.DiscoR, 51, 255 - (int)(Main.DiscoR * 0.4));
+        //public override string wizardEffect => "";
 
         public override void SetDefaults()
         {

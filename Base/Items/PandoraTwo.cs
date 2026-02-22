@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -15,8 +15,8 @@ namespace FargowiltasSoulsDLC.Base.Items
     
         public override void SetStaticDefaults()
         {
-            DisplayName.SetDefault("Pandora's Tome");
-            Tooltip.SetDefault("A true mess of projectiles");
+            // DisplayName.SetDefault("Pandora's Tome");
+            // Tooltip.SetDefault("A true mess of projectiles");
 
             //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "潘多拉之书");
             //Tooltip.AddTranslation((int)GameCulture.CultureName.Chinese, "一大堆抛射物");

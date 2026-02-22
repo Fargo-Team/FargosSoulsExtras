@@ -10,9 +10,9 @@ namespace FargowiltasSoulsDLC.Base.Items
     {
         public override void SetStaticDefaults()
         {
-            DisplayName.SetDefault("Pandora's Box");
-            Tooltip.SetDefault("Summons something at random\n" +
-                                "Much friendlier options during the day");
+            // DisplayName.SetDefault("Pandora's Box");
+            /* Tooltip.SetDefault("Summons something at random\n" +
+                                "Much friendlier options during the day"); */
 
             //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "潘多拉之盒");
             //Tooltip.AddTranslation((int)GameCulture.CultureName.Chinese, "随机召唤\n" +
@@ -78,8 +78,8 @@ namespace FargowiltasSoulsDLC.Base.Items
                 NPC npc = new NPC();
                 npc.SetDefaults(Main.rand.Next(totalNPCs));
 
-                if ((!Main.hardMode && npc.boss)
-                    || (!NPC.downedGolemBoss && (npc.type == NPCID.DD2Betsy || npc.type == NPCID.MartianProbe))
+                if (/*(!Main.hardMode && npc.boss)
+                    ||*/ (!NPC.downedGolemBoss && (npc.type == NPCID.DD2Betsy || npc.type == NPCID.MartianProbe))
                     || (!NPC.downedAncientCultist && (npc.type == NPCID.LunarTowerNebula || npc.type == NPCID.LunarTowerSolar || npc.type == NPCID.LunarTowerStardust || npc.type == NPCID.LunarTowerVortex)))
                 {
                     i--;

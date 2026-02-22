@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Items.Accessories.Enchantments;
-using FargowiltasSouls.Items.Armor;
+﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Armor;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
@@ -14,7 +14,7 @@ namespace FargowiltasSoulsDLC.Base.Items.Enchantments
         {
             base.SetStaticDefaults();
 
-            DisplayName.SetDefault("Nekomi Enchantment");
+            // DisplayName.SetDefault("Nekomi Enchantment");
         }
 
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
@@ -31,8 +31,8 @@ namespace FargowiltasSoulsDLC.Base.Items.Enchantments
             }
         }
 
-        protected override Color nameColor => Color.Pink;
-        public override string wizardEffect => "";
+        public override Color nameColor => Color.Pink;
+        //public override string wizardEffect => "";
 
         public override void SetDefaults()
         {
