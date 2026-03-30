@@ -21,8 +21,8 @@ Mods: {
 				// Tooltip: ""
 			}
 
-			TrueMutantEnchantment: {
-				// DisplayName: True Mutant Enchantment
+			EternalEnchantment: {
+				// DisplayName: Eternal Enchantment
 				// Tooltip: ""
 			}
 
