@@ -16,7 +16,7 @@ namespace FargowiltasSoulsDLC.Base.Items.Enchantments
             ModContent.ItemType<GaiaEnchantment>(),
             ModContent.ItemType<EridanusEnchantment>(),
             ModContent.ItemType<StyxEnchantment>(),
-            ModContent.ItemType<TrueMutantEnchantment>()
+            ModContent.ItemType<EternalEnchantment>()
         };
 
         public override void SetStaticDefaults()
@@ -41,7 +41,7 @@ namespace FargowiltasSoulsDLC.Base.Items.Enchantments
             ModContent.GetModItem(ModContent.ItemType<GaiaEnchantment>()).UpdateAccessory(player, hideVisual);
             ModContent.GetModItem(ModContent.ItemType<EridanusEnchantment>()).UpdateAccessory(player, hideVisual);
             ModContent.GetModItem(ModContent.ItemType<StyxEnchantment>()).UpdateAccessory(player, hideVisual);
-            ModContent.GetModItem(ModContent.ItemType<TrueMutantEnchantment>()).UpdateAccessory(player, hideVisual);
+            ModContent.GetModItem(ModContent.ItemType<EternalEnchantment>()).UpdateAccessory(player, hideVisual);
         }
 
         public override void AddRecipes()

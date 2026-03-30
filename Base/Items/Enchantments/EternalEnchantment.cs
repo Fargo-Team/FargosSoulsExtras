@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Armor;
+using FargowiltasSouls.Content.Items.Armor.Eternal;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
@@ -8,7 +9,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSoulsDLC.Base.Items.Enchantments
 {
-    public class TrueMutantEnchantment : BaseEnchant
+    public class EternalEnchantment : BaseEnchant
     {
         public override void SetStaticDefaults()
         {
@@ -21,7 +22,7 @@ namespace FargowiltasSoulsDLC.Base.Items.Enchantments
         {
             base.SafeModifyTooltips(tooltips);
 
-            string tooltip = MutantMask.GetSetBonusString();
+            string tooltip = EternalFlame.GetSetBonusString();
             string[] lines = tooltip.Split("\n");
 
             foreach (string line in lines)
@@ -44,16 +45,16 @@ namespace FargowiltasSoulsDLC.Base.Items.Enchantments
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            MutantMask.MutantSetBonus(player, Item);
+            EternalFlame.MutantSetBonus(player, Item);
         }
 
         public override void AddRecipes()
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<MutantMask>())
-            .AddIngredient(ModContent.ItemType<MutantBody>())
-            .AddIngredient(ModContent.ItemType<MutantPants>())
+            .AddIngredient(ModContent.ItemType<EternalFlame>())
+            .AddIngredient(ModContent.ItemType<EternalCore>())
+            .AddIngredient(ModContent.ItemType<EternalLeggings>())
 
             .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
             .Register();

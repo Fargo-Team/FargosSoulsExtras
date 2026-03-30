@@ -1,5 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Armor;
+using FargowiltasSouls.Content.Items.Armor.Eridanus;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;

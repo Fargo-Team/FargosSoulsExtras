@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using ThoriumMod.Items.Titan;
+
 
 namespace FargowiltasSoulsDLC
 {
     public class FargowiltasSoulsDLC : Mod
     {
         internal static FargowiltasSoulsDLC Instance;
-        internal bool ThoriumLoaded;
+        public static Mod ThoriumMod;
 
         public override void Load()
         {
@@ -114,6 +114,10 @@ namespace FargowiltasSoulsDLC
             //{
             //    AddToggle("ThoriumHeader", "Enable Thorium for these Toggles", "", "ffffff");
             //}
+
+
+
+            ModLoader.TryGetMod("ThoriumMod", out ThoriumMod);
         }
 
         //public void AddToggle(String toggle, String name, String item, String color)
@@ -123,74 +127,47 @@ namespace FargowiltasSoulsDLC
         //    AddTranslation(text);
         //}
 
-        public override void PostSetupContent()
-        {
-            try
-            {
-                ThoriumLoaded = ModLoader.GetMod("ThoriumMod") != null;
-            }
-            catch (Exception e)
-            {
-                Logger.Error("FargowiltasSoulsDLC PostSetupContent Error: " + e.StackTrace + e.Message);
-            }
-        }
-
         public override void AddRecipes()/* tModPorter Note: Removed. Use ModSystem.AddRecipes */
         {
-            if (ThoriumLoaded)
-            {
-                ThoriumRecipes();
-            }
-
-            //if (SoALoaded)
+            //if (ThoriumLoaded)
             //{
-            //    SoARecipes();
+            //    ThoriumRecipes();
             //}
 
 
-        }
-
-        private void ThoriumRecipes()
-        {
-            Mod thorium = ModLoader.GetMod("ThoriumMod");
-
-            //jester mask
-            RecipeGroup group = new RecipeGroup(() => Lang.misc[37] + " Jester Mask", thorium.Find<ModItem>("JestersMask").Type, thorium.Find<ModItem>("JestersMask2").Type);
-            RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyJesterMask", group);
-            //jester shirt
-            group = new RecipeGroup(() => Lang.misc[37] + " Jester Shirt", thorium.Find<ModItem>("JestersShirt").Type, thorium.Find<ModItem>("JestersShirt2").Type);
-            RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyJesterShirt", group);
-            //jester legging
-            group = new RecipeGroup(() => Lang.misc[37] + " Jester Leggings", thorium.Find<ModItem>("JestersLeggings").Type, thorium.Find<ModItem>("JestersLeggings2").Type);
-            RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyJesterLeggings", group);
-            //evil wood tambourine
-            group = new RecipeGroup(() => Lang.misc[37] + " Evil Wood Tambourine", thorium.Find<ModItem>("EbonWoodTambourine").Type, thorium.Find<ModItem>("ShadeWoodTambourine").Type);
-            RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyTambourine", group);
-            //fan letter
-            group = new RecipeGroup(() => Lang.misc[37] + " Fan Letter", thorium.Find<ModItem>("FanLetter").Type, thorium.Find<ModItem>("FanLetter2").Type);
-            RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyLetter", group);
-            //bugle horn
-            group = new RecipeGroup(() => Lang.misc[37] + " Bugle Horn", thorium.Find<ModItem>("GoldenBugleHorn").Type, thorium.Find<ModItem>("PlatinumBugle").Type);
-            RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyBugleHorn", group);
-
-            //titan 
-            group = new RecipeGroup(() => Lang.misc[37] + " Titan Headgear", ModContent.ItemType<TitanHelmet>(), ModContent.ItemType<TitanMask>(), ModContent.ItemType<TitanHeadgear>());
-            RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyTitanHelmet", group);
 
         }
 
-        private void SoARecipes()
-        {
-            // Flarium
-            RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyFlariumHelmet",
-                new RecipeGroup(() => Lang.misc[37] + " Flarium Helmet",
-                    ModContent.ItemType<FlariumCowl>(), ModContent.ItemType<FlariumHelmet>(), ModContent.ItemType<FlariumHood>(), ModContent.ItemType<FlariumCrown>(), ModContent.ItemType<FlariumMask>()));
+        //private void ThoriumRecipes()
+        //{
+        //    Mod thorium = ModLoader.GetMod("ThoriumMod");
 
-            // Asthraltite
-            RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyAstralHelmet",
-                new RecipeGroup(() => Lang.misc[37] + " Asthraltite Helmet",
-                    ModContent.ItemType<AsthralMelee>(), ModContent.ItemType<AsthralRanged>(), ModContent.ItemType<AsthralMage>(), ModContent.ItemType<AsthralSummon>(), ModContent.ItemType<AsthralThrown>()));
-        }
+        //    //jester mask
+        //    RecipeGroup group = new RecipeGroup(() => Lang.misc[37] + " Jester Mask", thorium.Find<ModItem>("JestersMask").Type, thorium.Find<ModItem>("JestersMask2").Type);
+        //    RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyJesterMask", group);
+        //    //jester shirt
+        //    group = new RecipeGroup(() => Lang.misc[37] + " Jester Shirt", thorium.Find<ModItem>("JestersShirt").Type, thorium.Find<ModItem>("JestersShirt2").Type);
+        //    RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyJesterShirt", group);
+        //    //jester legging
+        //    group = new RecipeGroup(() => Lang.misc[37] + " Jester Leggings", thorium.Find<ModItem>("JestersLeggings").Type, thorium.Find<ModItem>("JestersLeggings2").Type);
+        //    RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyJesterLeggings", group);
+        //    //evil wood tambourine
+        //    group = new RecipeGroup(() => Lang.misc[37] + " Evil Wood Tambourine", thorium.Find<ModItem>("EbonWoodTambourine").Type, thorium.Find<ModItem>("ShadeWoodTambourine").Type);
+        //    RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyTambourine", group);
+        //    //fan letter
+        //    group = new RecipeGroup(() => Lang.misc[37] + " Fan Letter", thorium.Find<ModItem>("FanLetter").Type, thorium.Find<ModItem>("FanLetter2").Type);
+        //    RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyLetter", group);
+        //    //bugle horn
+        //    group = new RecipeGroup(() => Lang.misc[37] + " Bugle Horn", thorium.Find<ModItem>("GoldenBugleHorn").Type, thorium.Find<ModItem>("PlatinumBugle").Type);
+        //    RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyBugleHorn", group);
+
+        //    //titan 
+        //    group = new RecipeGroup(() => Lang.misc[37] + " Titan Headgear", ModContent.ItemType<TitanHelmet>(), ModContent.ItemType<TitanMask>(), ModContent.ItemType<TitanHeadgear>());
+        //    RecipeGroup.RegisterGroup("FargowiltasSoulsDLC:AnyTitanHelmet", group);
+
+        //}
+
+        
 
     }
 }
