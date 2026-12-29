@@ -45,7 +45,7 @@ namespace FargowiltasSoulsDLC.Base.Items.Enchantments
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            StyxCrown.StyxSetBonus(player, Item);
+            StyxCrown.StyxSetBonus(player);
         }
 
         public override void AddRecipes()

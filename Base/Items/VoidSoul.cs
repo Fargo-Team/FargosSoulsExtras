@@ -18,6 +18,7 @@ namespace FargowiltasSoulsDLC.Base.Items
 {
     public class VoidSoul : BaseSoul
     {
+        public override float DrawScaleMultiplier => 1f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

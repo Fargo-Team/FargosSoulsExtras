@@ -1,5 +1,7 @@
 displayName = Fargo's Soul Mod Extras
 author = Fargowilta and Terry N Muse
 version = 0.7
-modReferences = FargowiltasSouls@1.6
+hideCode = false
+hideResources = false
+modReferences = FargowiltasSouls@2.0, Fargowiltas@3.3.6, FargoSeeds@1.0, FargowiltasMusic, Daybreak
 buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*, lib\*, .git\*, Folders to Port\*

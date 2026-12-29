@@ -2,6 +2,10 @@ Fargo's Soul Mod Extras
 -This mod adds fun extras that go along with Fargo's Soul Mod
 -Fargo's Soul Mod is required for this mod to work
 
+NEW UPDATE - V 0.8
+- Updated to Souls 2.0
+- Resprited mod Icon
+
 NEW UPDATE - V 0.7
 -Renamed True Mutant Enchantment to Eternal Enchantment
 

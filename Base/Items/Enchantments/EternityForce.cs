@@ -18,7 +18,7 @@ namespace FargowiltasSoulsDLC.Base.Items.Enchantments
             ModContent.ItemType<StyxEnchantment>(),
             ModContent.ItemType<EternalEnchantment>()
         };
-
+        public override float DrawScaleMultiplier => 1f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
